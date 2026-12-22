@@ -8,7 +8,7 @@ version = "1.1.0"
 author = "Gameil"
 license = "MIT"
 description = "Imports achievements from a PlayniteAchievements CSV export (AchievementSummary.csv) into the Heronite games that came from Playnite."
-homepage = ""
+homepage = "https://github.com/Gameil7/heronite-addons-repo/tree/main/import-pa-achievements"
 main = "main.js"
 # The export is read in pieces and its achievements kept until they are written.
 memory = "64MB"
