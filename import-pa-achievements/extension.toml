@@ -1,0 +1,60 @@
+# Import Playnite Achievements: reads the achievementsummary.csv that the
+# PlayniteAchievements plugin exports and gives the Heronite games that came
+# from Playnite their achievements. Nothing leaves your computer.
+api = 1
+id = "import-pa-achievements"
+name = "Import PA Achievements"
+version = "1.1.0"
+author = "Gameil"
+license = "MIT"
+description = "Imports achievements from a PlayniteAchievements CSV export (AchievementSummary.csv) into the Heronite games that came from Playnite."
+homepage = ""
+main = "main.js"
+# The export is read in pieces and its achievements kept until they are written.
+memory = "64MB"
+
+[permissions.library]
+read = ["games"]
+write = ["achievements"]
+
+[permissions.files]
+export = true # files.saveAs: the optional detailed log
+pick = [
+  { id = "export-folder", kind = "folder", access = "read", purpose = "Find the newest achievement_export_ folder of PlayniteAchievements" },
+  { id = "summary-file", kind = "file", access = "read", purpose = "Read achievementsummary.csv from a PlayniteAchievements export" },
+  { id = "config-folder", kind = "folder", access = "read", purpose = "Find the newest achievement_export_ folder of PlayniteAchievements" },
+  { id = "config-file", kind = "file", access = "read", purpose = "Read achievementsummary.csv from a PlayniteAchievements export" },
+]
+
+[[contributes.commands]]
+id = "import"
+label = "Import Playnite achievements…"
+icon = "download"
+
+[[contributes.sidebar]]
+id = "import"
+label = "Import Playnite achievements"
+icon = "download"
+command = "import"
+
+[[settings]]
+key = "exportFolder"
+type = "folder"
+label = "PlayniteAchievements data folder"
+help = "Optional. The folder that holds the achievement_export_ folders (...\\Playnite\\ExtensionsData\\e6aad2c9-6e06-4d8d-ac55-ac3b252b5f7b). The newest export in it is imported without asking."
+pick = "config-folder"
+
+[[settings]]
+key = "summaryFile"
+type = "file"
+label = "achievementsummary.csv"
+help = "Optional. A file to import every time. It is used before the folder above."
+pick = "config-file"
+filters = ["csv"]
+
+[[settings]]
+key = "saveLog"
+type = "switch"
+label = "Offer a detailed log after an import"
+help = "After the import you are asked whether to save a text file listing the games and rows that were imported, skipped, resolved as duplicates or left out."
+default = false
